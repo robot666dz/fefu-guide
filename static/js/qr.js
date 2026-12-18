@@ -1,0 +1,34 @@
+"use strict";
+const $ = id => document.getElementById(id);
+const LABELS = {ru:"Русский",en:"English",zh:"中文",ar:"العربية",es:"Español",fr:"Français",ko:"한국어",ja:"日本語"};
+const T = {
+ ru:{title:"QR-код для записи в очередь",heading:"Запись в очередь",sub:"Офис визы и регистрации · кабинет E744 · вход через кабинет E745",print:"🖨 Печать",alt:"QR-код для записи в очередь",expires:"Код действителен:",daily:"· код меняется каждый день",coded:"код",public:"· укажите PUBLIC_BASE_URL, чтобы QR вёл на ваш адрес",steps:[["Сканируйте QR","Откройте камеру или Telegram и отсканируйте код. Откроется бот ДВФУ Гид."],["Напишите имя","Полное имя по-русски: Фамилия Имя Отчество. Язык определится автоматически."],["Получите номер","Бот пришлёт номер после того, как сотрудник проверит ваши документы."],["Ждите вызова","Номер и окно появятся на экране в зале. Приходите за 10 минут."]]},
+ en:{title:"Queue booking QR code",heading:"Queue booking",sub:"Visa & Registration office · room E744 · enter via room E745",print:"🖨 Print",alt:"Queue booking QR code",expires:"Code valid:",daily:"· code changes every day",coded:"code",public:"· set PUBLIC_BASE_URL so the QR opens your address",steps:[["Scan the QR","Open your camera or Telegram and scan the code. The DVFU Guide bot will open."],["Send your name","Send your full name in Russian: surname, first name, patronymic. The bot detects your language automatically."],["Get your number","The bot sends your number after the staff check your documents."],["Wait to be called","Your number and window will appear on the hall screen. Please arrive 10 minutes before your turn."]]},
+ zh:{title:"排队登记二维码",heading:"排队登记",sub:"签证与登记办公室 · 房间 E744 · 从 E745 房间进入",print:"🖨 打印",alt:"排队登记二维码",expires:"代码有效期：",daily:"· 代码每天更换",coded:"代码",public:"· 请设置 PUBLIC_BASE_URL，让二维码指向您的网址",steps:[["扫描二维码","打开相机或 Telegram 扫描二维码。随后会打开远东联邦大学服务机器人。"],["发送姓名","用俄语（西里尔字母）填写全名：姓、名、父称。机器人会自动识别您的语言。"],["获取号码","工作人员核验证件后，机器人会发送您的号码。"],["等待叫号","号码和窗口会显示在大厅屏幕上。请在轮到您前10分钟到达。"]]},
+ ar:{title:"رمز QR للتسجيل في الطابور",heading:"التسجيل في الطابور",sub:"مكتب الفيزا والتسجيل · غرفة E744 · الدخول عبر غرفة E745",print:"🖨 طباعة",alt:"رمز QR للتسجيل في الطابور",expires:"الرمز صالح حتى:",daily:"· يتغير الرمز كل يوم",coded:"الرمز",public:"· عيّن PUBLIC_BASE_URL ليؤدي رمز QR إلى عنوانك",steps:[["امسح رمز QR","افتح الكاميرا أو تيليغرام وامسح الرمز. سيفتح بوت دليل جامعة الشرق الأقصى الفيدرالية."],["أرسل اسمك","أرسل اسمك الكامل بالروسية: اللقب والاسم واسم الأب. سيتعرّف البوت على لغتك تلقائياً."],["احصل على رقمك","يرسل البوت رقمك بعد أن يتحقق الموظف من وثائقك."],["انتظر النداء","سيظهر رقمك والنافذة على شاشة القاعة. يرجى الحضور قبل دورك بعشر دقائق."]]},
+ es:{title:"Código QR para reservar turno",heading:"Reservar turno",sub:"Oficina de visados y registro · sala E744 · entrada por la sala E745",print:"🖨 Imprimir",alt:"Código QR para reservar turno",expires:"Código válido hasta:",daily:"· el código cambia cada día",coded:"código",public:"· configura PUBLIC_BASE_URL para que el QR dirija a tu dirección",steps:[["Escanea el QR","Abre la cámara o Telegram y escanea el código. Se abrirá el bot Guía DVFU."],["Envía tu nombre","Envía tu nombre completo en ruso: apellido, nombre y patronímico, en cirílico. El bot detectará tu idioma automáticamente."],["Obtén tu número","El bot enviará tu número cuando el personal compruebe tus documentos."],["Espera la llamada","Tu número y ventanilla aparecerán en la pantalla de la sala. Llega 10 minutos antes de tu turno."]]},
+ fr:{title:"QR pour prendre un ticket",heading:"Prendre un ticket",sub:"Bureau des visas et de l’enregistrement · salle E744 · entrée par la salle E745",print:"🖨 Imprimer",alt:"QR pour prendre un ticket",expires:"Code valide jusqu’au :",daily:"· le code change chaque jour",coded:"code",public:"· définissez PUBLIC_BASE_URL pour que le QR mène à votre adresse",steps:[["Scannez le QR","Ouvrez l’appareil photo ou Telegram et scannez le code. Le bot Guide DVFU s’ouvrira."],["Envoyez votre nom","Saisissez votre nom complet en russe : nom, prénom et patronyme, en cyrillique. Le bot détectera automatiquement votre langue."],["Obtenez votre numéro","Le bot envoie votre numéro après vérification de vos documents par le personnel."],["Attendez l’appel","Votre numéro et le guichet apparaîtront sur l’écran de la salle. Arrivez 10 minutes avant votre tour."]]},
+ ko:{title:"대기 예약 QR 코드",heading:"대기열 예약",sub:"비자·등록 사무실 · E744호 · E745호를 통해 입장",print:"🖨 인쇄",alt:"대기 예약 QR 코드",expires:"코드 유효 기간:",daily:"· 코드는 매일 변경됩니다",coded:"코드",public:"· QR 코드가 올바른 주소를 열도록 PUBLIC_BASE_URL을 설정하세요",steps:[["QR 코드 스캔","카메라 또는 Telegram을 열어 코드를 스캔하세요. DVFU 안내 봇이 열립니다."],["이름 보내기","러시아어 전체 이름(성, 이름, 부칭)을 키릴 문자로 보내세요. 봇이 언어를 자동으로 감지합니다."],["번호 받기","직원이 서류를 확인하면 봇이 번호를 보내 드립니다."],["호출 대기","번호와 창구가 홀 화면에 표시됩니다. 차례 10분 전에 도착해 주세요."]]},
+ ja:{title:"順番待ち予約のQRコード",heading:"順番待ちを予約",sub:"ビザ・登録オフィス · E744号室 · E745号室から入室",print:"🖨 印刷",alt:"順番待ち予約のQRコード",expires:"コードの有効期限：",daily:"· コードは毎日変わります",coded:"コード",public:"· QRコードが正しいURLを開くようPUBLIC_BASE_URLを設定してください",steps:[["QRコードをスキャン","カメラまたはTelegramを開いてコードをスキャンします。DVFUガイドボットが開きます。"],["氏名を送信","ロシア語の氏名（姓・名・父称）をキリル文字で送信してください。言語はボットが自動判定します。"],["番号を取得","職員が書類を確認した後、ボットから番号が届きます。"],["呼び出しを待つ","番号と窓口はホールの画面に表示されます。順番の10分前にお越しください。"]]}
+};
+const browserLang = (navigator.languages && navigator.languages[0] || navigator.language || "en").split(/[-_]/)[0].toLowerCase();
+let lang = new URLSearchParams(location.search).get("lang") || localStorage.qlang || browserLang;
+if (!T[lang]) lang = "en";
+function apply() {
+  const t = T[lang]; document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr"; document.title = t.title;
+  $("barTitle").textContent = t.title; $("heading").textContent = t.heading; $("sub").textContent = t.sub; $("pr").textContent = t.print; $("qr").alt = t.alt;
+  $("langs").innerHTML = Object.keys(T).map(l => `<button type="button" data-l="${l}" aria-pressed="${l === lang}">${LABELS[l]}</button>`).join("");
+  document.querySelectorAll("#langs button").forEach(b => b.onclick = () => { lang = b.dataset.l; localStorage.qlang = lang; apply(); });
+  $("steps").innerHTML = t.steps.map((step, i) => `<div><b><span class="n">${i + 1}</span>${step[0]}</b>${step[1]}</div>`).join("");
+  if (window.queueCodeData) showCode(window.queueCodeData);
+}
+function showCode(d) {
+  const t = T[lang]; $("code").textContent = d.code;
+  $("date").textContent = t.expires + " " + d.date + " " + t.daily;
+  $("coded").textContent = t.coded + " " + d.code + " · " + d.date;
+  if (!d.public) $("coded").textContent += " " + t.public;
+}
+fetch("/api/queue/code").then(r => r.json()).then(d => { window.queueCodeData = d; showCode(d); });
+$("pr").onclick = () => window.print();
+if (location.search.indexOf("print=1") >= 0) setTimeout(() => window.print(), 700);
+apply();

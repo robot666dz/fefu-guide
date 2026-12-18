@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<link rel="icon" type="image/png" href="/static/brand/fefu-logo-en.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Очередь · панель сотрудника</title>
+<style>
+:root{--bg:#edf1f5;--panel:#fff;--panel2:#f5f7fa;--ink:#0e1c2b;--mute:#566577;--line:#d7dfe8;--brand:#0b5394;--navy:#0b2a45;--soft:#e3eef8;--ok:#12805c;--okbg:#e0f3ea;--warn:#8f5200;--warnbg:#fcefd4;--bad:#b42318;--badbg:#fde7e4;--urg:#e8710a}
+@media(prefers-color-scheme:dark){:root{--bg:#09131d;--panel:#101d2c;--panel2:#142538;--ink:#e6edf5;--mute:#9aabbd;--line:#223649;--brand:#5da4ea;--navy:#0c2840;--soft:#143252;--ok:#4cc397;--okbg:#103529;--warn:#f0b955;--warnbg:#3a2c10;--bad:#ff8f84;--badbg:#44201b}}
+*{box-sizing:border-box}
+body{margin:0;background:
+  radial-gradient(ellipse 80% 50% at 90% -10%, rgba(30,120,170,.14), transparent 50%),
+  radial-gradient(ellipse 50% 40% at 0% 100%, rgba(18,90,130,.08), transparent 45%),
+  var(--bg);color:var(--ink);font:14.5px/1.5 "Golos Text","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;min-height:100vh}
+@media(prefers-color-scheme:dark){body{background:
+  radial-gradient(ellipse 80% 50% at 90% -10%, rgba(40,140,190,.18), transparent 50%),
+  radial-gradient(ellipse 50% 40% at 0% 100%, rgba(20,80,120,.12), transparent 45%),
+  var(--bg)}}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+header{background:linear-gradient(105deg,#071c2e 0%,#0b2a45 55%,#0d3558 100%);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 18px;flex-wrap:wrap;border-bottom:1px solid rgba(140,200,230,.12);box-shadow:0 8px 28px rgba(0,0,0,.12)}
+header b{font-size:17px}header .sp{flex:1}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:7px 13px;font-weight:500}
+.btn.g{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn.d{background:var(--bad)}
+header .btn.g{background:none;color:#fff;border-color:rgba(255,255,255,.35);text-decoration:none}
+.wrap{padding:16px;max-width:1300px;margin:0 auto}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.bar input[type=date]{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:12px}
+.c{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 6px 20px rgba(8,40,60,.06)}.c b{display:block;font-size:24px;line-height:1.15}.c span{color:var(--mute);font-size:12px}
+.c.u{border-color:var(--urg);background:var(--warnbg)}.c.u b{color:var(--warn)}
+.tbl{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13.5px;box-shadow:0 8px 28px rgba(8,40,60,.07)}
+.tbl th{background:var(--panel2);text-align:start;padding:8px 10px;font-size:12px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:hover td{background:var(--panel2)}
+.tbl tr.urg td:first-child{box-shadow:inset 5px 0 var(--urg)}
+.tbl tr.dim td{opacity:.55}
+.tbl .no{font-weight:800;font-variant-numeric:tabular-nums;font-size:16px}
+.tbl .nm{font-weight:600}
+.acts{display:flex;gap:4px;flex-wrap:wrap}
+.acts button{font-size:12px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.acts button.p{background:var(--brand);color:#fff;border-color:var(--brand)}
+.acts button.x:hover{border-color:var(--bad);color:var(--bad)}
+.st{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap;background:var(--soft);color:var(--brand)}
+.st.called{background:var(--warnbg);color:var(--warn)}.st.serving{background:var(--okbg);color:var(--ok)}.st.done,.st.cancelled{background:var(--panel2);color:var(--mute);border:1px solid var(--line)}
+.st.no_show,.st.reissued{background:var(--badbg);color:var(--bad)}
+.pr{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--mute);color:#fff}.pr.u{background:var(--urg)}
+.tg{display:inline-block;background:var(--soft);color:var(--brand);font-size:11px;border-radius:999px;padding:0 7px;margin:1px 2px 1px 0}
+.muted{color:var(--mute)}
+#login{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:9}
+#login form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;width:min(380px,92vw);display:grid;gap:12px;box-shadow:0 24px 60px -18px rgba(11,42,69,.35)}
+#login h1{margin:0;font-size:20px}#login input{padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);font-size:16px}
+#lerr{color:var(--bad);margin:0;min-height:1.1em;font-size:13px}
+#toast{position:fixed;inset-inline:0;bottom:20px;margin:auto;width:fit-content;max-width:min(92vw,34em);min-width:200px;min-height:40px;background:var(--navy);color:#fff;padding:10px 20px;border-radius:10px;font-size:15px;line-height:1.45;text-align:center;overflow-wrap:break-word;word-break:normal;box-sizing:border-box;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;z-index:20;pointer-events:none}
+#toast.on{opacity:1}
+@media(max-width:700px){.hide-m{display:none}.wrap{padding:10px}}
+</style><link rel="stylesheet" href="/static/brand.css"><link rel="stylesheet" href="/static/fefu-bg.css">
+<link rel="stylesheet" href="/static/visual-refresh.css">
+<link rel="stylesheet" href="/static/queue-login-theme.css?v=2">
+</head><body class="queue-page">
+<div id="login"><form id="lf">
+  <h1>Очередь · ДВФУ Гид</h1>
+  <p class="muted" style="margin:0">Вход токеном очереди (QUEUE_TOKEN). Не даёт доступ к полной панели.</p>
+  <input id="pw" type="password" placeholder="Пароль" autocomplete="current-password" aria-label="Пароль">
+  <p id="lerr" role="alert"></p>
+  <button class="btn" id="lb" type="submit">Войти</button>
+</form></div>
+<div id="app" hidden>
+<header><b>Очередь · ДВФУ Гид</b><span class="sp"></span><span class="muted" id="sync" style="opacity:.8;font-size:12.5px"></span><!-- full admin only if same password --><a class="btn g" href="/display" target="_blank" rel="noopener">Экран</a><a class="btn g" href="/qr" target="_blank" rel="noopener">QR</a><button class="btn g" id="out" type="button">Выйти</button></header>
+<div class="wrap">
+  <div class="bar">
+    <button class="btn g" data-d="-1" type="button">‹</button><input type="date" id="date"><button class="btn g" data-d="0" type="button">Сегодня</button><button class="btn g" data-d="1" type="button">›</button>
+    <span class="muted" id="dlabel"></span>
+    <span class="sp" style="flex:1"></span>
+    <span class="muted">Код: <b id="code"></b></span>
+    <button class="btn" id="next" type="button">▶ Вызвать следующего</button>
+    <label class="muted">окно <select id="desk"></select></label>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div style="overflow:auto"><table class="tbl"><thead><tr><th>№</th><th>Студент</th><th>Статус</th><th>Приоритет</th><th class="hide-m">Контакты</th><th>Действия</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="muted" style="font-size:12.5px;margin-top:10px">Страница обновляется каждые 5 секунд. Для редактирования всех данных студента (паспорт, дата рождения, теги и т.д.) — <a href="/admin#queue">полная панель → Очередь</a>.</p>
+</div>
+</div>
+<div id="toast" role="status"></div>
+<script src="/static/js/queue.js?v=csp1"></script>
+<script src="/static/bridge-stage.js" defer></script>
+</body></html>

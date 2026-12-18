@@ -1,0 +1,156 @@
+/* FEFU Guide v10.18 — consistent, high-contrast employee sign-in.
+   Scoped to the visible staff login only; authenticated admin workspace is untouched. */
+body.admin-page:has(#login:not([hidden]))::before {
+  background:
+    linear-gradient(118deg, rgba(3, 19, 31, .62) 0%, rgba(4, 27, 42, .54) 52%, rgba(3, 21, 34, .60) 100%),
+    url("/static/fefu-campus-bg.webp") center 48% / cover no-repeat !important;
+}
+
+body.admin-page #login:not([hidden]) {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1000;
+  display: grid !important;
+  place-items: center !important;
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: clamp(18px, 4vw, 36px) !important;
+  overflow: auto;
+  background: rgba(2, 14, 24, .38) !important;
+  -webkit-backdrop-filter: blur(3px) saturate(1.06);
+  backdrop-filter: blur(3px) saturate(1.06);
+}
+
+body.admin-page #login:not([hidden]) form#lf {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  gap: 14px;
+  width: min(440px, calc(100vw - 36px));
+  max-width: 440px;
+  margin: 0 !important;
+  padding: clamp(28px, 4.2vw, 42px) !important;
+  color: #edf8fc !important;
+  background: linear-gradient(155deg, rgba(16, 61, 90, .97) 0%, rgba(11, 45, 70, .98) 52%, rgba(7, 31, 52, .98) 100%) !important;
+  border: 1px solid rgba(100, 197, 219, .34) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 30px 84px rgba(0, 0, 0, .48),
+              inset 0 1px 0 rgba(255, 255, 255, .09) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+  backdrop-filter: blur(22px) saturate(1.15);
+}
+
+body.admin-page #login:not([hidden]) form#lf::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto -16% -46% -16%;
+  height: 72%;
+  background: radial-gradient(ellipse at center, rgba(42, 176, 184, .17), transparent 68%);
+  pointer-events: none;
+}
+
+body.admin-page #login:not([hidden]) h1 {
+  margin: 0 0 2px;
+  color: #f3fbff !important;
+  font-size: clamp(21px, 2.5vw, 25px);
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: -.025em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+body.admin-page #login:not([hidden]) h1::before {
+  display: block;
+  width: 58px !important;
+  height: 78px !important;
+  margin: 0 auto 15px !important;
+  background: url("/static/brand/fefu-logo-en.png") center / contain no-repeat !important;
+  filter: drop-shadow(0 5px 12px rgba(38, 166, 205, .32));
+}
+
+body.admin-page #login:not([hidden]) p.muted {
+  margin: 0 !important;
+  min-height: 0 !important;
+  color: #c1d7e2 !important;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+body.admin-page #login:not([hidden]) input#pw {
+  width: 100%;
+  min-height: 54px;
+  padding: 13px 15px !important;
+  color: #f4fbff !important;
+  caret-color: #69d7df;
+  background: rgba(4, 25, 41, .88) !important;
+  border: 1px solid rgba(126, 181, 205, .48) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .24);
+  font-size: 16px;
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+
+body.admin-page #login:not([hidden]) input#pw::placeholder {
+  color: #a9c1ce !important;
+  opacity: 1;
+}
+
+body.admin-page #login:not([hidden]) input#pw:focus {
+  outline: none;
+  background: #08243a !important;
+  border-color: #55cbd4 !important;
+  box-shadow: 0 0 0 3px rgba(65, 191, 207, .19), inset 0 1px 3px rgba(0, 0, 0, .18);
+}
+
+body.admin-page #login:not([hidden]) p#lerr {
+  min-height: 0 !important;
+  margin: 0;
+  color: #ffaaa4 !important;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+}
+body.admin-page #login:not([hidden]) p#lerr:empty { display: none; }
+
+body.admin-page #login:not([hidden]) button#lbtn {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 2px;
+  padding: 12px 18px;
+  color: #fff !important;
+  background: linear-gradient(120deg, #087f98 0%, #159eae 52%, #31b9b8 100%) !important;
+  border: 1px solid rgba(138, 238, 239, .22) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 9px 24px rgba(4, 143, 166, .25), inset 0 1px 0 rgba(255, 255, 255, .16);
+  font-size: 16px;
+  font-weight: 700;
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+
+body.admin-page #login:not([hidden]) button#lbtn:hover {
+  filter: brightness(1.07);
+  box-shadow: 0 12px 28px rgba(4, 143, 166, .31), inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+
+body.admin-page #login:not([hidden]) button#lbtn:focus-visible {
+  outline: 3px solid rgba(112, 221, 229, .65);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  body.admin-page #login:not([hidden]) { padding: 16px !important; }
+  body.admin-page #login:not([hidden]) form#lf { border-radius: 20px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.admin-page #login:not([hidden]) input#pw,
+  body.admin-page #login:not([hidden]) button#lbtn { transition: none; }
+}

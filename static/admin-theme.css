@@ -1,0 +1,32 @@
+/* Staff panel look. Loaded last; colours come from tokens so light and dark share every rule. */
+:root{--bg:#eef3f5;--panel:#fff;--panel2:#f4f8f9;--ink:#0d2739;--mute:#5a7382;--line:#dbe5e9;--brand:#11657f;--soft:#e2f1f4;--navy:#092a43;color-scheme:light}
+:root[data-theme="dark"]{--bg:#08151f;--panel:#0f2230;--panel2:#142b3b;--ink:#e6f0f4;--mute:#93adba;--line:#213d4e;--brand:#58bccb;--soft:#153847;--navy:#050f18;color-scheme:dark}
+body{background-image:none}
+body:has(#app) #app>header{background:var(--navy)!important;background-image:none!important;box-shadow:none;border-bottom:1px solid var(--line);min-height:60px}
+body:has(#app) #app>header::after{display:none}
+body:has(#app) #app>header nav button{border-radius:8px}
+body:has(#app) #app>header nav button[aria-selected=true]{background:#fff!important;color:#092a43;box-shadow:none}
+body:has(#app) .view{padding:14px}
+.chats,.kb{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+body:has(#app) .col,body:has(#app) .convp{border-radius:0!important;box-shadow:none}
+body:has(#app) .convp{background:var(--bg)}
+#log{background-image:none}
+.qwrap{max-width:1400px;margin:0 auto}
+.qcards{gap:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.qc{border:0;border-inline-end:1px solid var(--line);border-radius:0!important;background:none!important;box-shadow:none;backdrop-filter:none}
+.qc.urg b{color:var(--warn)}
+.qtbl{border-radius:14px}
+.qtbl th{background:var(--panel2)!important}
+.qtbl td{padding:12px 14px;vertical-align:middle}
+.qtbl .no{font-size:18px}
+.qtbl .acts button,.fb,.lvbar select,.lvbar button{color:var(--ink)}
+.fb[aria-pressed=true]{color:#fff;background:var(--brand);border-color:var(--brand)}
+.pend{background:var(--warnbg);border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.pend h3{margin:0;font-size:17px}.pend>p{margin:2px 0 10px;color:var(--mute);font-size:13.5px}
+.preq{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:8px}
+.preq .who{flex:1;min-width:200px}.preq b{display:block;font-size:16px}.preq small{color:var(--mute)}
+dialog h2 .sp{flex:1}
+.fld label.chk.wide{grid-column:1/-1}
+:root[data-theme="dark"] .btn:not(.g):not(.d){background:var(--brand)!important;color:#04202a!important}
+:root[data-theme="dark"] .badge{color:#2a0806}
+body:has(#app) #login form{background:var(--panel);border:1px solid var(--line)}

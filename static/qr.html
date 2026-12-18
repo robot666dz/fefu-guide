@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru" data-theme="light"><head><meta charset="utf-8">
+<link rel="icon" type="image/png" href="/static/brand/fefu-logo-en.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR для записи в очередь</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:
+  radial-gradient(ellipse 70% 45% at 80% 0%, rgba(30,130,170,.16), transparent 55%),
+  radial-gradient(ellipse 50% 40% at 10% 100%, rgba(18,90,130,.08), transparent 50%),
+  #e8eff2;color:#092a43;font:16px/1.5 "Golos Text","Segoe UI",system-ui,sans-serif;min-height:100vh}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 22px;background:linear-gradient(105deg,#071c2e,#0b2a45 60%,#0d3558);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.bar .sp{flex:1}.bar .muted{opacity:.75;font-size:13px}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button,.btn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#092a43;font-weight:600}
+.sheet{background:#fff;width:min(960px,calc(100% - 32px));margin:24px auto;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"h h" "s s" "q t" "c t" "d t";box-shadow:0 24px 60px -30px #092a4380}
+.sheet h1,.sheet .sub{margin:0;background:#092a43;color:#fff;padding-inline:36px}
+.sheet h1{grid-area:h;padding-top:30px;font-size:clamp(30px,5vw,48px);line-height:1.1}
+.sheet .sub{grid-area:s;padding-block:6px 28px;color:#b9d8e2}
+.qr{grid-area:q;width:min(360px,100%);height:auto;justify-self:center;align-self:end;padding:28px 24px 8px}
+.sheet>div:not(.date):not(.steps){grid-area:c;text-align:center}
+.code{display:inline-block;font:700 30px ui-monospace,Consolas,monospace;letter-spacing:.16em;color:#126787}
+.date{grid-area:d;text-align:center;color:#587080;font-size:13px;padding:0 20px 28px}
+.steps{grid-area:t;display:flex;flex-direction:column;justify-content:center;padding:28px 36px;background:#f2f7f9}
+.steps>div{position:relative;padding:0 0 22px 46px;font-size:14.5px;color:#587080}
+.steps>div:last-child{padding-bottom:0}
+.steps>div:not(:last-child)::before{content:"";position:absolute;inset-inline-start:14px;top:32px;bottom:4px;width:2px;background:#c5dce3}
+.steps b{display:block;color:#092a43;font-size:17px;margin-bottom:2px}
+.steps .n{position:absolute;inset-inline-start:0;top:0;width:30px;height:30px;border-radius:50%;background:#126787;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+@media(max-width:700px){.sheet{grid-template-columns:1fr;grid-template-areas:"h" "s" "q" "c" "d" "t"}}
+@media print{@page{margin:10mm}body{background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar{display:none}.sheet{box-shadow:none;margin:0;width:100%;grid-template-columns:1fr 1fr;grid-template-areas:"h h" "s s" "q t" "c t" "d t"}}
+</style><link rel="stylesheet" href="/static/fefu-bg.css">
+<link rel="stylesheet" href="/static/visual-refresh.css">
+</head><body>
+<div class="bar"><b id="barTitle"></b><span class="sp"></span><span class="muted" id="coded"></span><div class="seg" id="langs" aria-label="Language"></div><button class="btn g" type="button" id="pr"></button></div>
+<div class="sheet">
+  <h1 id="heading"></h1>
+  <p class="sub" id="sub"></p>
+  <img class="qr" id="qr" alt="QR" src="/api/queue/qr.svg?scale=16">
+  <div><span class="code" id="code">······</span></div>
+  <div class="date" id="date"></div>
+  <div class="steps" id="steps"></div>
+</div>
+<script src="/static/js/qr.js?v=csp1"></script>
+<script src="/static/bridge-stage.js" defer></script>
+</body></html>

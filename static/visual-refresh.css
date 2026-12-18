@@ -1,0 +1,103 @@
+/* Shared responsive refinements for the campus photo + ribbon identity. */
+body{background-attachment:fixed}
+.top{position:sticky;isolation:isolate}
+.brand img{width:30px!important;height:48px!important;object-fit:contain!important;filter:drop-shadow(0 3px 9px rgba(0,0,0,.18))}
+.assist{max-width:1480px;grid-template-columns:minmax(265px,330px) minmax(0,1fr);gap:clamp(18px,2.1vw,32px);padding-top:clamp(18px,2.2vw,34px)}
+.assist>.side{padding:clamp(16px,1.7vw,24px);border:1px solid rgba(255,255,255,.58);border-radius:24px;background:rgba(249,253,254,.78);box-shadow:0 18px 48px rgba(10,48,68,.10);backdrop-filter:blur(16px) saturate(1.12)}
+:root[data-theme="dark"] .assist>.side{background:rgba(8,31,46,.84);border-color:rgba(255,255,255,.08)}
+.chatcard{min-height:560px;border-radius:24px!important}
+.ch .mark{background:transparent url("/static/brand/fefu-logo-en.png") center/contain no-repeat!important;border:0!important;border-radius:0!important;width:38px;height:48px;box-shadow:none!important}
+.ch .mark svg{opacity:0}
+.comp{padding:14px 16px!important}
+.comp textarea{min-height:48px}
+body:has(#app)>#app>header{border-radius:0 0 18px 18px}
+body:has(#app) #app>header>b:first-child::before{width:25px;height:40px}
+body:has(.sheet)>.bar{background:rgba(7,31,50,.94);color:#fff;border-radius:0 0 18px 18px;padding:12px 18px;box-shadow:0 12px 30px rgba(8,34,52,.18)}
+body:has(.sheet)>.bar>#barTitle{color:#fff}
+body:has(.sheet) .sheet,body:has(.card) .card{backdrop-filter:blur(14px) saturate(1.12)}
+body:has(.login-card) #login,body:has(#login) #login{max-width:520px;margin:clamp(28px,8vh,90px) auto;padding:0 16px}
+body:has(#login) #login form{background:rgba(250,253,255,.9);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.7);border-radius:24px;padding:clamp(22px,4vw,38px);box-shadow:0 24px 70px rgba(8,36,54,.22)}
+:root[data-theme="dark"] body:has(#login) #login form{background:rgba(7,27,41,.92);border-color:rgba(255,255,255,.1)}
+header:not(.top){backdrop-filter:blur(14px)}
+@media(max-width:900px){.assist{grid-template-columns:1fr}.assist>.side{order:1}.chatcard{order:0;height:clamp(520px,76vh,780px)}}
+@media(max-width:640px){.assist{padding-inline:12px}.assist>.side{padding:16px;border-radius:18px}.chatcard{min-height:500px;border-radius:18px!important}}
+@media(prefers-reduced-motion:reduce){.chatcard,.tool,.card{animation:none!important}}
+
+/* ===== v10.21 — smoother chat flow + refined interactive states ===== */
+:root{
+  --ui-hover-bg:color-mix(in srgb,var(--brand) 8%,var(--panel));
+  --ui-hover-border:color-mix(in srgb,var(--brand) 44%,var(--line));
+  --ui-hover-shadow:0 8px 20px -10px color-mix(in srgb,var(--brand) 30%,transparent),0 2px 6px rgba(8,35,55,.06);
+  --ui-focus-ring:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent);
+  --ui-press-bg:color-mix(in srgb,var(--brand) 14%,var(--panel));
+}
+:root[data-theme="dark"]{
+  --ui-hover-bg:color-mix(in srgb,var(--brand) 17%,var(--panel));
+  --ui-hover-border:color-mix(in srgb,var(--brand) 58%,var(--line));
+  --ui-hover-shadow:0 10px 24px -11px rgba(0,0,0,.72),0 0 0 1px color-mix(in srgb,var(--brand) 12%,transparent);
+  --ui-focus-ring:0 0 0 3px color-mix(in srgb,var(--brand) 30%,transparent);
+  --ui-press-bg:color-mix(in srgb,var(--brand) 25%,var(--panel));
+}
+
+/* The latest student message stays anchored at the top while the assistant works. */
+#log{overflow-anchor:none;scroll-padding-block:12px}
+.msg.user{scroll-margin-block-start:12px}
+#typ.typing{
+  position:relative!important;inset:auto!important;bottom:auto!important;z-index:auto!important;
+  flex:0 0 auto;align-self:flex-start;margin:0 0 2px;min-height:46px;
+  border-color:color-mix(in srgb,var(--brand) 24%,var(--line));
+  border-inline-start-color:var(--brand);
+  background:color-mix(in srgb,var(--panel2) 92%,var(--brand) 8%);
+  box-shadow:0 7px 20px -13px color-mix(in srgb,var(--brand) 55%,transparent);
+  will-change:opacity,transform;
+}
+:root[data-theme="dark"] #typ.typing{
+  background:linear-gradient(115deg,color-mix(in srgb,var(--panel2) 92%,var(--brand) 8%),var(--panel2));
+  border-color:color-mix(in srgb,var(--brand) 32%,var(--line));
+  border-inline-start-color:var(--brand);
+  box-shadow:0 9px 24px -14px rgba(0,0,0,.85),0 0 0 1px color-mix(in srgb,var(--brand) 9%,transparent);
+}
+#typ .dots i{box-shadow:0 0 8px color-mix(in srgb,var(--brand) 48%,transparent)}
+#typ #tt{min-width:0}
+#typ .tsec{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Consistent hover, pressed and keyboard-focus feedback across both themes. */
+button:not(:disabled),a.btn,a.chip,.tabs a{
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease,
+    box-shadow .2s ease,transform .18s cubic-bezier(.2,.8,.2,1),filter .18s ease;
+}
+.ghost:not(:disabled):hover,.ibtn:not(:disabled):hover,.mic:not(:disabled):hover,
+.acts button:not(:disabled):hover,.rate-stars button:not(:disabled):hover{
+  background:var(--ui-hover-bg)!important;border-color:var(--ui-hover-border)!important;
+  color:var(--brand)!important;box-shadow:var(--ui-hover-shadow)!important;
+  transform:translateY(-1px);
+}
+.chip:hover,.tbtn:hover,.btn:not(:disabled):hover,.topic:hover{
+  background:var(--ui-hover-bg);border-color:var(--ui-hover-border)!important;
+  color:var(--brand);box-shadow:var(--ui-hover-shadow);
+  transform:translateY(-1px);
+}
+#sb.send:hover:not(:disabled),.send:hover:not(:disabled),.btn.p:hover:not(:disabled){
+  filter:brightness(1.055) saturate(1.08);
+  box-shadow:0 10px 25px -9px color-mix(in srgb,var(--brand) 58%,transparent),0 0 0 1px color-mix(in srgb,#fff 18%,transparent);
+  transform:translateY(-1px);
+}
+.top .tabs a:hover{background:rgba(255,255,255,.13);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);transform:translateY(-1px)}
+button:not(:disabled):active,.btn:active,.chip:active,.tbtn:active,.tabs a:active{
+  background-color:var(--ui-press-bg);box-shadow:inset 0 1px 3px rgba(0,0,0,.10);
+  transform:translateY(0) scale(.985);
+}
+button:focus-visible,a:focus-visible,.chip:focus-visible,.tbtn:focus-visible{
+  outline:2px solid color-mix(in srgb,var(--brand) 82%,#fff)!important;
+  outline-offset:3px;box-shadow:var(--ui-focus-ring)!important;
+}
+button:disabled{transform:none!important;box-shadow:none!important;filter:none!important}
+@media(hover:none){
+  .ghost:not(:disabled):hover,.ibtn:not(:disabled):hover,.mic:not(:disabled):hover,
+  .acts button:not(:disabled):hover,.rate-stars button:not(:disabled):hover,
+  .chip:hover,.tbtn:hover,.btn:not(:disabled):hover,.topic:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  #typ.typing{will-change:auto}
+  button:not(:disabled),a.btn,a.chip,.tabs a{transition:none!important}
+}

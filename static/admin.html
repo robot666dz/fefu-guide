@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="/static/js/admin-theme-init.js?v=csp1"></script>
+<title>ДВФУ Гид | Панель сотрудника</title>
+<link rel="icon" type="image/png" href="/static/brand/fefu-logo-en.png">
+<link rel="stylesheet" href="/static/admin.css?v=10.25-durable-errors-notification-portal-retry">
+<link rel="stylesheet" href="/static/brand.css?v=10.20-rating-flow">
+<link rel="stylesheet" href="/static/admin-theme.css?v=10.20-queue-search">
+<link rel="stylesheet" href="/static/fefu-bg.css">
+<link rel="stylesheet" href="/static/visual-refresh.css">
+<link rel="stylesheet" href="/static/admin-layout-fix.css?v=10.23-chat-summary-layout">
+<link rel="stylesheet" href="/static/admin-login-theme.css?v=10.18-staff-login-palette-20261217">
+<link rel="stylesheet" href="/static/admin-overlays.css?v=10.25-durable-errors-notification-portal-retry">
+</head><body class="admin-page">
+
+<div id="login"><form id="lf" autocomplete="on">
+  <h1>ДВФУ Гид · Панель сотрудника</h1>
+  <p class="muted" style="margin:0;min-height:0">Вход по паролю администратора</p>
+  <input id="pw" type="password" placeholder="Пароль" autocomplete="current-password" aria-label="Пароль">
+  <p id="lerr" role="alert"></p>
+  <button class="btn" id="lbtn" type="submit">Войти</button>
+</form></div>
+
+<div id="app" hidden>
+<header>
+  <b>ДВФУ Гид<span class="ver" id="ver"></span></b>
+  <nav id="tabs" role="tablist" aria-label="Разделы">
+    <button role="tab" data-v="chats" aria-selected="true">Чаты <span class="badge" id="bUnr" hidden></span></button>
+    <button role="tab" data-v="queue" aria-selected="false">Очередь <span class="badge" id="bQ" hidden></span></button>
+    <button role="tab" data-v="screen" aria-selected="false">Экран и QR</button>
+    <button role="tab" data-v="answers" aria-selected="false">Ответы <span class="badge" id="bCache" hidden></span></button>
+    <button role="tab" data-v="analytics" aria-selected="false">Аналитика</button>
+    <button role="tab" data-v="kb" aria-selected="false">База знаний</button>
+    <button role="tab" data-v="audit" aria-selected="false">Журнал</button>
+    <button role="tab" data-v="settings" aria-selected="false">Настройки</button>
+  </nav>
+  <div class="sp"></div>
+  <span class="stat" id="st"></span>
+  <button class="btn g" id="thm" type="button"></button>
+  <button class="btn g" id="bell" type="button" title="Оповещения" aria-haspopup="true" aria-controls="panel" aria-expanded="false">🔔 <span class="badge" id="belln" hidden></span></button>
+  <button class="btn g off" id="onb" type="button" aria-haspopup="true" aria-controls="panel" aria-expanded="false" title="Доступность консультанта для студентов">…</button>
+  <button class="btn g" id="outb" type="button">Выйти</button>
+</header>
+
+<div id="toasts" popover="manual" aria-live="assertive"></div>
+
+<main>
+  <section class="view chats" id="v-chats" hidden>
+    <div class="col" id="list">
+      <div class="filters">
+        <input id="qsearch" type="search" placeholder="Поиск по имени / тексту" aria-label="Поиск">
+        <button class="fb" data-f="all" aria-pressed="true" type="button">Все</button>
+        <button class="fb" data-f="alerts" aria-pressed="false" type="button">⚠ Тревожные</button>
+        <button class="fb" data-f="human" aria-pressed="false" type="button">👤 У консультанта</button>
+        <button class="fb" data-f="queue" aria-pressed="false" type="button">🎫 В очереди</button>
+        <button class="fb" data-f="unread" aria-pressed="false" type="button">Непрочитанные</button>
+        <button class="fb" data-f="unknown" aria-pressed="false" type="button">Нет ответа</button>
+      </div>
+      <div id="clist"><div class="empty">Загрузка…</div></div>
+    </div>
+    <div class="grip" id="grip" role="separator" aria-orientation="vertical" tabindex="0" title="Потяните, чтобы изменить ширину списка; двойной щелчок — сбросить"></div>
+    <div class="convp">
+      <div id="ab" class="chat-summary-shell" aria-live="polite" aria-label="Сводка выбранного чата">
+        <div class="chat-summary-empty"><b>Сводка чата</b><span>Выберите чат слева — здесь появятся его данные, краткое содержание и управление статусом.</span></div>
+      </div>
+      <div id="log"><div class="empty">Выберите чат слева</div></div>
+      <div class="replybar" id="rb" hidden>
+        <div class="r1">
+          <label>Язык студента <select id="lg"></select></label>
+          <label><input type="checkbox" id="trout"> Переводить мои ответы</label>
+          <label><input type="checkbox" id="auto" checked> Автоперевод всех сообщений на русский</label>
+          <span class="sp"></span>
+          <select id="tpl" aria-label="Шаблоны ответа"><option value="">Шаблоны…</option></select>
+        </div>
+        <div id="pv" class="pv" hidden><b id="pvnote" style="font-size:12.5px"></b><textarea id="pvtx" rows="3" dir="auto"></textarea><div class="muted" id="pvback" style="font-size:12.5px;white-space:pre-wrap"></div></div>
+        <textarea id="msg" dir="auto" placeholder="Ответ студенту (уйдёт в Telegram или на сайт). Enter — отправить, Shift+Enter — новая строка"></textarea>
+        <div class="r2">
+          <button class="btn" id="sendb" type="button">Отправить</button>
+          <button class="btn g" id="trb" type="button" hidden>Перевести</button>
+          <span class="sp"></span>
+          <button class="btn g" id="learnb" type="button" title="Сохранить последний ответ сотрудника как проверенное знание">В базу знаний</button>
+          <button class="btn g" id="closeb" type="button">Вернуть боту</button>
+          <button class="btn g" id="delb" type="button">Удалить чат</button>
+        </div>
+      </div>
+    </div>
+    <div class="col side" id="side"></div>
+  </section>
+
+  <section class="view" id="v-queue" hidden><div class="qwrap" id="qroot"></div></section>
+  <section class="view" id="v-screen" hidden><div class="qwrap" id="sroot"></div></section>
+  <section class="view" id="v-answers" hidden><div class="qwrap" id="aroot"></div></section>
+  <section class="view" id="v-analytics" hidden><div class="qwrap" id="anroot"></div></section>
+  <section class="view kb" id="v-kb" hidden>
+    <div class="col">
+      <div class="filters" style="padding:8px 10px 4px">
+        <input id="kbsearch" type="search" placeholder="Поиск по названию документа…" aria-label="Поиск документов" style="width:100%">
+      </div>
+      <div id="files"></div>
+    </div>
+    <div class="convp">
+      <div class="kbbar"><input id="fname" placeholder="Имя файла, например Стипендии.md" aria-label="Имя файла"><button class="btn" id="ksave" type="button">Сохранить и загрузить</button><button class="btn g" id="knew" type="button">Новый файл</button><button class="btn g" id="kdel" type="button">Удалить файл</button><button class="btn g" id="kreload" type="button">Перезагрузить базу</button><span class="muted" id="kinfo"></span></div>
+      <textarea id="ed" spellcheck="false" placeholder="Первая строка (необязательно): url: https://официальная-страница&#10;# Название&#10;&#10;## Раздел&#10;Текст раздела..."></textarea>
+    </div>
+  </section>
+  <section class="view" id="v-audit" hidden><div class="qwrap" id="audroot"></div></section>
+  <section class="view" id="v-settings" hidden><div class="qwrap" id="setroot"></div></section>
+</main>
+</div>
+
+<!-- Portalled to body: never clipped by the horizontally scrollable admin toolbar. -->
+<div id="panel" hidden role="region" aria-live="polite" aria-label="Быстрые настройки доступности и уведомлений"></div>
+<dialog id="dlg"></dialog>
+<script src="/static/bridge-stage.js?v=2"></script>
+<script src="/static/admin.js?v=10.25-durable-errors-notification-portal-retry"></script>
+<script src="/static/js/admin-theme-toggle.js?v=csp1"></script>
+</body></html>

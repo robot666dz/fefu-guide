@@ -1,0 +1,6 @@
+# FastAPI 0.168.x is the reviewed release line; follow FastAPI's compatible Starlette pin.
+fastapi>=0.168.1,<0.169
+uvicorn>=0.27
+httpx[socks]>=0.27
+python-dotenv>=1.0
+tzdata

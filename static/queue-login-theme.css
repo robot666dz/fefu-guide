@@ -1,0 +1,138 @@
+/* Queue login — dark FEFU maritime palette with high-contrast form controls.
+   Scoped only to /queue so the authenticated queue workspace is unchanged. */
+body.queue-page #login {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  width: auto !important;
+  height: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: clamp(18px, 4vw, 36px) !important;
+  background: rgba(3, 16, 27, .50) !important;
+  -webkit-backdrop-filter: blur(4px) saturate(1.05);
+  backdrop-filter: blur(4px) saturate(1.05);
+}
+
+body.queue-page #login form {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  gap: 14px;
+  width: min(430px, calc(100vw - 36px));
+  max-width: 430px;
+  margin: 0;
+  padding: clamp(26px, 4vw, 38px) !important;
+  color: #edf8fc !important;
+  background: linear-gradient(155deg, #103d5a 0%, #0b2d46 52%, #071f34 100%) !important;
+  border: 1px solid rgba(100, 197, 219, .32) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 30px 84px rgba(0, 0, 0, .48),
+              inset 0 1px 0 rgba(255, 255, 255, .08) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+  backdrop-filter: blur(22px) saturate(1.15);
+}
+
+body.queue-page #login form::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto -16% -46% -16%;
+  height: 72%;
+  background: radial-gradient(ellipse at center, rgba(42, 176, 184, .17), transparent 68%);
+  pointer-events: none;
+}
+
+body.queue-page #login h1 {
+  margin: 0;
+  color: #f3fbff !important;
+  font-size: clamp(20px, 2.4vw, 23px);
+  line-height: 1.35;
+  font-weight: 750;
+  letter-spacing: -.025em;
+  text-align: center;
+}
+
+body.queue-page #login h1::before {
+  filter: drop-shadow(0 5px 12px rgba(38, 166, 205, .32));
+}
+
+body.queue-page #login p.muted {
+  margin: 0 !important;
+  color: #c1d7e2 !important;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+body.queue-page #login input#pw {
+  width: 100%;
+  min-height: 54px;
+  padding: 13px 15px !important;
+  color: #f4fbff !important;
+  caret-color: #69d7df;
+  background: #061c2e !important;
+  border: 1px solid rgba(126, 181, 205, .42) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .24);
+  font-size: 16px;
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+
+body.queue-page #login input#pw::placeholder {
+  color: #9eb9c8 !important;
+  opacity: 1;
+}
+
+body.queue-page #login input#pw:focus {
+  outline: none;
+  background: #08243a !important;
+  border-color: #55cbd4 !important;
+  box-shadow: 0 0 0 3px rgba(65, 191, 207, .19), inset 0 1px 3px rgba(0, 0, 0, .18);
+}
+
+body.queue-page #login #lerr {
+  min-height: 1.1em;
+  margin: 0;
+  color: #ffaaa4 !important;
+  font-size: 13px;
+  text-align: center;
+}
+
+body.queue-page #login button#lb {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 0;
+  padding: 12px 18px;
+  color: #fff !important;
+  background: linear-gradient(120deg, #087f98 0%, #159eae 52%, #31b9b8 100%) !important;
+  border: 1px solid rgba(138, 238, 239, .22) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 9px 24px rgba(4, 143, 166, .25), inset 0 1px 0 rgba(255, 255, 255, .16);
+  font-size: 16px;
+  font-weight: 700;
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+
+body.queue-page #login button#lb:hover {
+  filter: brightness(1.07);
+  box-shadow: 0 12px 28px rgba(4, 143, 166, .31), inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+
+body.queue-page #login button#lb:focus-visible {
+  outline: 3px solid rgba(112, 221, 229, .65);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  body.queue-page #login { padding: 16px !important; }
+  body.queue-page #login form { border-radius: 20px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.queue-page #login input#pw,
+  body.queue-page #login button#lb { transition: none; }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru" data-theme="light"><head><meta charset="utf-8">
+<link rel="icon" type="image/png" href="/static/brand/fefu-logo-en.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мой номер · My number · 我的号码 · رقمي</title>
+<style>
+:root{--navy:#0b2a45;--brand:#0b5394;--acc:#4fb3ff;--line:#d7dfe8;--mute:#566577;--ok:#12805c;--okbg:#e0f3ea;--bad:#b42318;--badbg:#fde7e4;--warn:#8f5200;--warnbg:#fcefd4;--urg:#e8710a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse 70% 40% at 80% 0%, rgba(30,120,170,.12), transparent 50%),var(--bg,#edf1f5);color:var(--ink,#0e1c2b);font:15px/1.5 "Golos Text","Segoe UI",system-ui,sans-serif}
+header{background:var(--navy);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header b{font-size:18px}header .sp{flex:1}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--navy);font-weight:700}
+main{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+.hero{background:linear-gradient(160deg,var(--navy),#123c60);color:#fff;border-radius:22px;padding:24px 20px;text-align:center;margin-top:14px;box-shadow:0 14px 40px -20px #0b2a45aa;position:relative;overflow:hidden}
+.hero.urgent{background:linear-gradient(160deg,#7a3a00,#b35600)}
+.hero .lbl{text-transform:uppercase;letter-spacing:.14em;font-size:12.5px;opacity:.8}
+.hero .no{font-size:clamp(72px,22vw,130px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;margin:6px 0 2px}
+.hero .st{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:5px 16px;font-weight:700;font-size:15px;margin-top:6px}
+.hero .meta{opacity:.85;font-size:14px;margin-top:8px}
+.hero .urg{position:absolute;top:12px;inset-inline-start:12px;background:var(--urg);color:#1b1000;font-weight:800;font-size:12px;border-radius:999px;padding:3px 12px;letter-spacing:.06em}
+.hero.pulse{animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(79,179,255,.18)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+.row:last-child{border-bottom:0}.row b{font-variant-numeric:tabular-nums}
+.big{margin:10px 0 0;padding:14px;border-radius:12px;font-weight:600;white-space:normal}
+.big.w{background:var(--warnbg);color:var(--warn)}.big.o{background:var(--okbg);color:var(--ok)}.big.b{background:var(--badbg);color:var(--bad)}.big.i{background:#e3eef8;color:var(--brand)}
+.btn{display:block;width:100%;background:var(--brand);color:#fff;border:0;border-radius:12px;padding:14px;font:inherit;font-size:17px;font-weight:600;cursor:pointer;margin-top:10px}
+.btn.g{background:#fff;color:var(--brand);border:1px solid var(--line);font-size:15px;padding:12px;text-decoration:none;text-align:center}
+.btn:disabled{opacity:.55}
+.b3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.b3 .btn{margin:0;font-size:15px;padding:12px 6px}
+.datein{display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;margin-top:10px;background:#f5f7fa}
+.steps{margin-top:14px;font-size:14.5px;color:var(--mute);display:grid;gap:6px}
+.steps div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:#0e1c2b}
+.muted{color:var(--mute)}
+[dir=rtl] .row{direction:rtl}
+.err{padding:20px;text-align:center}
+</style><link rel="stylesheet" href="/static/brand.css">
+<link rel="stylesheet" href="/static/fefu-bg.css">
+<link rel="stylesheet" href="/static/visual-refresh.css">
+</head><body>
+<header><b>ДВФУ Гид</b><span class="sp"></span><div class="seg" id="langs"></div></header>
+<main id="main"><div class="card"><p class="muted" id="loading">Загрузка…</p></div></main>
+<script src="/static/js/ticket.js?v=csp1"></script>
+<script src="/static/bridge-stage.js" defer></script>
+</body></html>

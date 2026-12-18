@@ -1,0 +1,1 @@
+document.getElementById("chips").addEventListener("wheel",function(e){if(this.scrollWidth>this.clientWidth){e.preventDefault();this.scrollLeft+=getComputedStyle(this).direction==="rtl"?-e.deltaY:e.deltaY}},{passive:false})

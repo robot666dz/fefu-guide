@@ -1,0 +1,104 @@
+{
+  "order": {
+    "number": "12-13-1563",
+    "date": "11.06.2026",
+    "title": "Приказ о стоимости размещения в гостиничном комплексе кампуса ДВФУ на о. Русский по тарифу «Студенческий»",
+    "effective": "1 September 2026",
+    "replaces": "previous Student tariff order"
+  },
+  "vat": "including VAT",
+  "scope_note": {
+    "en": "The order sets this tariff for students who are citizens of the Russian Federation; it does not specify a rate for foreign students. Confirm your rate with the administrator of your dormitory building.",
+    "ru": "Приказ устанавливает этот тариф для обучающихся из числа граждан Российской Федерации; ставка для иностранных граждан в нём не указана. Уточните свою ставку у администратора своего корпуса общежития.",
+    "ar": "يحدد الأمر هذه التعرفة لطلاب مواطني الاتحاد الروسي؛ ولا يحدد سعراً للطلاب الأجانب. أكد سعرك مع مسؤول مبنى السكن الخاص بك.",
+    "zh": "该命令仅规定俄罗斯联邦公民学生的费率；未规定外国学生费率。请向您宿舍楼管理员确认自己的费率。"
+  },
+  "discount_groups": ["b611", "ayax"],
+  "discount_excluded_ac": true,
+  "groups": [
+    {
+      "id": "b45",
+      "buildings": "4–5",
+      "n": {
+        "en": "Buildings 4–5 (category 1)",
+        "ru": "Корпуса 4–5 (1 категория)",
+        "ar": "المباني 4–5 (الفئة 1)",
+        "zh": "4–5号楼（一类）"
+      }
+    },
+    {
+      "id": "b611",
+      "buildings": "6–11",
+      "n": {
+        "en": "Buildings 6–11",
+        "ru": "Корпуса 6–11",
+        "ar": "المباني 6–11",
+        "zh": "6–11号楼"
+      }
+    },
+    {
+      "id": "ayax",
+      "buildings": "Maly Ayax",
+      "n": {
+        "en": "Maly Ayax building complex",
+        "ru": "Комплекс зданий Малый Аякс",
+        "ar": "مجمع مباني مالي أياكس",
+        "zh": "小阿亚克斯建筑群"
+      }
+    }
+  ],
+  "rooms": [
+    {"id": "b45_single", "group": "b45", "unit": "room", "ac": false, "price": 11500, "n": {"en": "Standard single room (one room)", "ru": "Стандартный одноместный номер", "ar": "غرفة فردية قياسية", "zh": "标准单人间"}},
+    {"id": "b45_dbl_alone", "group": "b45", "unit": "room", "ac": false, "price": 6500, "n": {"en": "Standard double room (single occupancy)", "ru": "Стандартный двухместный номер (одиночное заселение)", "ar": "غرفة مزدوجة قياسية (إشغال فردي)", "zh": "标准双人间（单人入住）"}},
+    {"id": "b45_dbl_shared", "group": "b45", "unit": "bed", "ac": false, "price": 4000, "n": {"en": "Standard double room (two people, per bed)", "ru": "Стандартный двухместный номер (двое, за место)", "ar": "غرفة مزدوجة قياسية (شخصان، للسرير)", "zh": "标准双人间（两人，按床位）"}},
+
+    {"id": "b611_s1", "group": "b611", "unit": "bed", "ac": false, "price": 10300, "n": {"en": "Single room", "ru": "Одноместный номер", "ar": "غرفة فردية", "zh": "单人间"}},
+    {"id": "b611_d2", "group": "b611", "unit": "bed", "ac": false, "price": 5700, "n": {"en": "Double room", "ru": "Двухместный номер", "ar": "غرفة مزدوجة", "zh": "双人间"}},
+    {"id": "b611_d2xl", "group": "b611", "unit": "bed", "ac": false, "price": 6340, "n": {"en": "Double room (enlarged)", "ru": "Двухместный номер (увеличенный)", "ar": "غرفة مزدوجة (موسعة)", "zh": "双人间（加大）"}},
+    {"id": "b611_d2ac", "group": "b611", "unit": "bed", "ac": true, "price": 13420, "n": {"en": "Double room with air conditioning", "ru": "Двухместный номер с кондиционером", "ar": "غرفة مزدوجة مع تكييف", "zh": "带空调双人间"}},
+    {"id": "b611_d2mob", "group": "b611", "unit": "bed", "ac": false, "price": 5700, "n": {"en": "Double room adapted for reduced mobility", "ru": "Двухместный номер для маломобильных", "ar": "غرفة مزدوجة لذوي الإعاقة الحركية", "zh": "无障碍双人间"}},
+    {"id": "b611_t3bunk", "group": "b611", "unit": "bed", "ac": false, "price": 6160, "n": {"en": "Triple room with bunk bed", "ru": "Трёхместный номер с двухъярусной кроватью", "ar": "غرفة ثلاثية بطابقين", "zh": "带双层床三人间"}},
+    {"id": "b611_t3two", "group": "b611", "unit": "bed", "ac": false, "price": 4910, "n": {"en": "Two-room suite for three people", "ru": "Двухкомнатный сьют на троих", "ar": "جناح من غرفتين لثلاثة أشخاص", "zh": "两室三人间套房"}},
+    {"id": "b611_t3ac", "group": "b611", "unit": "bed", "ac": true, "price": 14300, "n": {"en": "Triple room with air conditioning", "ru": "Трёхместный номер с кондиционером", "ar": "غرفة ثلاثية مع تكييف", "zh": "带空调三人间"}},
+    {"id": "b611_q4two", "group": "b611", "unit": "bed", "ac": false, "price": 4280, "n": {"en": "Two-room suite for four people", "ru": "Двухкомнатный сьют на четверых", "ar": "جناح من غرفتين لأربعة أشخاص", "zh": "两室四人间套房"}},
+
+    {"id": "ayax_s1", "group": "ayax", "unit": "bed", "ac": false, "price": 8870, "n": {"en": "Single room", "ru": "Одноместный номер", "ar": "غرفة فردية", "zh": "单人间"}},
+    {"id": "ayax_d2", "group": "ayax", "unit": "bed", "ac": false, "price": 5070, "n": {"en": "Double room", "ru": "Двухместный номер", "ar": "غرفة مزدوجة", "zh": "双人间"}},
+    {"id": "ayax_d2bunk", "group": "ayax", "unit": "bed", "ac": false, "price": 4750, "n": {"en": "Double room with bunk bed", "ru": "Двухместный номер с двухъярусной кроватью", "ar": "غرفة مزدوجة بطابقين", "zh": "带双层床双人间"}}
+  ],
+  "discounts": {
+    "half": {
+      "pct": 50,
+      "who_en": [
+        "orphans and children left without parental care",
+        "persons with disabilities of groups I and II",
+        "persons exposed to radiation as a result of the Chernobyl disaster and equivalent categories"
+      ]
+    },
+    "free": {
+      "pct": 100,
+      "who_en": [
+        "orphans and children left without parental care (full exemption where applicable by order)",
+        "certain categories of disabled persons as defined by university order"
+      ]
+    }
+  },
+  "children_fee": {
+    "without_bed": 1500
+  },
+  "included_en": {
+    "b45": [
+      "weekly cleaning",
+      "bed linen",
+      "Wi-Fi",
+      "utilities"
+    ],
+    "b611_ayax": [
+      "weekly cleaning",
+      "bed linen",
+      "Wi-Fi",
+      "utilities",
+      "access to shared kitchens and laundry"
+    ]
+  }
+}

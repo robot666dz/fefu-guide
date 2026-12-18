@@ -1,0 +1,16 @@
+:root{--navy:#0b2a45;--brand:#0b5394;--line:#d7dfe8;--mute:#566577;--ok:#12805c;--bad:#b42318;--warn:#8f5200}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg,#edf1f5);color:var(--ink,#0e1c2b);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+header{background:var(--navy);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header b{font-size:18px}header .sp{flex:1}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--navy);font-weight:700}
+main{max-width:520px;margin:0 auto;padding:24px 14px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 22px;text-align:center;box-shadow:0 14px 40px -24px #0b2a45aa}
+.ico{font-size:52px;line-height:1}
+h1{font-size:22px;margin:12px 0 6px;color:var(--navy)}
+.muted{color:var(--mute);margin:0 0 6px}
+.btn{display:block;width:100%;background:var(--brand);color:#fff;border-radius:12px;padding:15px;font-size:18px;font-weight:600;text-decoration:none;margin-top:18px}
+.btn[hidden]{display:none}
+.card.ok h1{color:var(--ok)}.card.bad h1{color:var(--bad)}.card.warn h1{color:var(--warn)}
